@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>SourceFlow | Product Discovery</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neon-drag-active {
+            border: 2px dashed #10b981 !important;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+        }
+        .skeleton-shimmer {
+            background: linear-gradient(90deg, transparent 25%, rgba(255,255,255,0.3) 50%, transparent 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .glass-card {
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.8);
+        }
+        .dark .glass-card {
+            background: rgba(40, 48, 68, 0.8);
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f2f3ff",
+                        "primary": "#006c49",
+                        "on-surface": "#131b2e",
+                        "on-error": "#ffffff",
+                        "primary-container": "#10b981",
+                        "surface-bright": "#faf8ff",
+                        "on-primary-fixed-variant": "#005236",
+                        "surface-container": "#eaedff",
+                        "surface": "#faf8ff",
+                        "secondary": "#006591",
+                        "primary-fixed": "#6ffbbe",
+                        "on-primary-fixed": "#002113",
+                        "surface-dim": "#d2d9f4",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#131b2e",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#e29100",
+                        "outline-variant": "#bbcabf",
+                        "tertiary": "#855300",
+                        "secondary-fixed-dim": "#89ceff",
+                        "inverse-surface": "#283044",
+                        "surface-container-highest": "#dae2fd",
+                        "on-secondary-container": "#004666",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eef0ff",
+                        "outline": "#6c7a71",
+                        "surface-container-high": "#e2e7ff",
+                        "on-primary-container": "#00422b",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "background": "#faf8ff",
+                        "secondary-container": "#39b8fd",
+                        "primary-fixed-dim": "#4edea3",
+                        "secondary-fixed": "#c9e6ff",
+                        "on-secondary-fixed": "#001e2f",
+                        "inverse-primary": "#4edea3",
+                        "surface-tint": "#006c49",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#3c4a42",
+                        "on-tertiary-container": "#523200",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface-variant": "#dae2fd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "1.5rem",
+                        "xl": "2.5rem",
+                        "base": "4px",
+                        "md": "1rem",
+                        "container-max": "1440px",
+                        "gutter": "1rem",
+                        "xs": "0.25rem",
+                        "sm": "0.5rem"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "data-tabular": ["Inter"],
+                        "title-md": ["Plus Jakarta Sans"],
+                        "label-caps": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "data-tabular": ["13px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "title-md": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-lg">
+    <!-- TopNavBar -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest dark:bg-surface-dim border-b border-outline-variant dark:border-outline px-lg py-sm flex items-center justify-between max-w-container-max mx-auto transition-colors duration-200">
+        <div class="flex items-center gap-xl">
+            <span class="font-display-lg text-display-lg font-bold text-primary dark:text-primary-fixed">SourceFlow</span>
+            <nav class="hidden md:flex gap-lg items-center">
+                <a class="text-primary dark:text-primary-fixed-dim font-bold border-b-2 border-primary py-xs" href="/">Manufacturers</a>
+                <a class="text-on-surface-variant dark:text-on-surface-variant font-medium hover:bg-surface-container-low dark:hover:bg-inverse-surface transition-colors duration-200 px-sm py-xs rounded" href="/logistics/">Logistics</a>
+                <a class="text-on-surface-variant dark:text-on-surface-variant font-medium hover:bg-surface-container-low dark:hover:bg-inverse-surface transition-colors duration-200 px-sm py-xs rounded" href="/checkout/">Financing</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-md">
+            <!-- Currency Switch Pill -->
+            <div class="flex bg-surface-container rounded-full p-xs border border-outline-variant overflow-hidden">
+                <button class="px-md py-xs text-label-caps font-label-caps bg-primary text-on-primary rounded-full transition-all duration-200">USD</button>
+                <button class="px-md py-xs text-label-caps font-label-caps text-on-surface-variant hover:bg-surface-container-high transition-all">SLSH</button>
+            </div>
+            <div class="flex items-center gap-sm">
+                <button class="p-sm rounded-full hover:bg-surface-container-low dark:hover:bg-inverse-surface transition-colors" title="Exchange">
+                    <span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">currency_exchange</span>
+                </button>
+                <button class="p-sm rounded-full hover:bg-surface-container-low dark:hover:bg-inverse-surface transition-colors relative" title="Notifications">
+                    <span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">notifications</span>
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+                </button>
+                <button class="p-sm rounded-full hover:bg-surface-container-low dark:hover:bg-inverse-surface transition-colors" id="theme-toggle">
+                    <span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim">dark_mode</span>
+                </button>
+                <div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center cursor-pointer overflow-hidden border border-outline">
+                    <span class="material-symbols-outlined text-on-primary-container">account_circle</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="flex pt-[72px] min-h-screen">
+        <!-- SideNavBar -->
+        <aside class="hidden lg:flex flex-col h-[calc(100vh-72px)] w-64 fixed left-0 bg-surface-container-low dark:bg-surface-container-highest border-r border-outline-variant dark:border-outline py-md px-sm overflow-y-auto">
+            <div class="px-sm mb-lg">
+                <div class="flex items-center gap-sm mb-md p-sm bg-surface-container rounded-xl">
+                    <div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center">
+                        <span class="material-symbols-outlined text-on-secondary-fixed">factory</span>
+                    </div>
+                    <div>
+                        <p class="font-title-md text-title-md text-primary truncate">Global Sourcing</p>
+                        <p class="font-label-caps text-label-caps text-outline">Verified Account</p>
+                    </div>
+                </div>
+                <button class="w-full bg-primary text-on-primary font-bold py-md px-lg rounded-full flex items-center justify-center gap-sm hover:scale-[0.98] active:scale-[0.95] transition-transform duration-150">
+                    <span class="material-symbols-outlined">add</span>
+                    <span>New Quote</span>
+                </button>
+            </div>
+            <nav class="flex-1 space-y-xs">
+                <a class="flex items-center gap-md px-md py-sm rounded-full bg-primary-container text-on-primary-container font-bold" href="/">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-label-caps text-label-caps">DASHBOARD</span>
+                </a>
+                <a class="flex items-center gap-md px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-inverse-surface transition-colors" href="/product/">
+                    <span class="material-symbols-outlined">factory</span>
+                    <span class="font-label-caps text-label-caps">SOURCING</span>
+                </a>
+                <a class="flex items-center gap-md px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-inverse-surface transition-colors" href="/logistics/">
+                    <span class="material-symbols-outlined">local_shipping</span>
+                    <span class="font-label-caps text-label-caps">SHIPMENTS</span>
+                </a>
+                <a class="flex items-center gap-md px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-inverse-surface transition-colors" href="/checkout/">
+                    <span class="material-symbols-outlined">account_balance_wallet</span>
+                    <span class="font-label-caps text-label-caps">WALLETS</span>
+                </a>
+                <a class="flex items-center gap-md px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-inverse-surface transition-colors" href="#">
+                    <span class="material-symbols-outlined">support_agent</span>
+                    <span class="font-label-caps text-label-caps">SUPPORT</span>
+                </a>
+            </nav>
+            <div class="mt-auto space-y-xs pt-md border-t border-outline-variant">
+                <a class="flex items-center gap-md px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-inverse-surface transition-colors" href="#">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span class="font-label-caps text-label-caps">SETTINGS</span>
+                </a>
+                <a class="flex items-center gap-md px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-inverse-surface transition-colors" href="#">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-label-caps text-label-caps">LOGOUT</span>
+                </a>
+            </div>
+        </aside>
+        <!-- Main Content Area -->
+        <main class="flex-1 lg:ml-64 p-lg">
+            <!-- Animated Search Section -->
+            <section class="mb-xl">
+                <div class="max-w-4xl mx-auto">
+                    <div class="relative group bg-surface-container-highest dark:bg-inverse-surface rounded-xl p-xs transition-all duration-300 border border-outline-variant" id="search-dropzone">
+                        <div class="flex items-center px-md py-sm gap-md">
+                            <span class="material-symbols-outlined text-outline">search</span>
+                            <input class="flex-1 bg-transparent border-none focus:ring-0 text-body-lg text-on-surface placeholder:text-outline-variant" placeholder="Search industrial equipment, factory SKUs, or manufacturers..." type="text"/>
+                            <div class="flex items-center gap-sm border-l border-outline-variant pl-md">
+                                <button class="flex items-center gap-xs px-sm py-xs rounded hover:bg-surface-container transition-colors text-primary font-bold">
+                                    <span class="material-symbols-outlined">photo_camera</span>
+                                    <span class="text-label-caps font-label-caps">IMAGE SEARCH</span>
+                                </button>
+                                <button class="bg-primary text-on-primary p-sm rounded-lg hover:opacity-90 transition-opacity">
+                                    <span class="material-symbols-outlined">arrow_forward</span>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Drag & Drop Overlay -->
+                        <div class="absolute inset-0 hidden items-center justify-center bg-primary/10 rounded-xl pointer-events-none" id="dropzone-hint">
+                            <p class="text-primary font-bold">Drop product image to source by visual match</p>
+                        </div>
+                    </div>
+                    <div class="mt-sm flex gap-sm overflow-x-auto pb-xs">
+                        <span class="text-label-caps font-label-caps text-outline self-center">TRENDING:</span>
+                        <a class="px-md py-xs rounded-full bg-surface-container-high text-body-sm text-on-surface hover:bg-primary-container hover:text-on-primary-container transition-colors" href="#">CNC Machines</a>
+                        <a class="px-md py-xs rounded-full bg-surface-container-high text-body-sm text-on-surface hover:bg-primary-container hover:text-on-primary-container transition-colors" href="#">Lithium Units</a>
+                        <a class="px-md py-xs rounded-full bg-surface-container-high text-body-sm text-on-surface hover:bg-primary-container hover:text-on-primary-container transition-colors" href="#">Hydraulic Pumps</a>
+                        <a class="px-md py-xs rounded-full bg-surface-container-high text-body-sm text-on-surface hover:bg-primary-container hover:text-on-primary-container transition-colors" href="#">Textile Looms</a>
+                    </div>
+                </div>
+            </section>
+            <!-- Discovery Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+                {% if products %}
+                    {% for product in products %}
+                    <a href="/product/" class="group relative bg-surface-container-lowest dark:bg-surface-dim rounded-xl border border-outline-variant overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 block">
+                        <div class="relative aspect-square">
+                            <img class="w-full h-full object-cover" alt="{{ product.title_en }}" src="{{ product.main_image }}"/>
+                            {% if product.source_platform == '1688' %}
+                                <div class="absolute top-sm left-sm px-md py-xs bg-[#FF9800] text-white text-label-caps font-label-caps rounded-full shadow-lg">1688 INDUSTRIAL</div>
+                            {% else %}
+                                <div class="absolute top-sm left-sm px-md py-xs bg-[#E02020] text-white text-label-caps font-label-caps rounded-full shadow-lg">FACTORY CRIMSON</div>
+                            {% endif %}
+                        </div>
+                        <div class="p-md">
+                            <h3 class="font-title-md text-title-md text-on-surface line-clamp-2 mb-sm">{{ product.title_en }}</h3>
+                            <div class="flex justify-between items-center mb-md">
+                                <div>
+                                    {% if product.price_tiers.all %}
+                                        {% with first_tier=product.price_tiers.first %}
+                                            <p class="text-label-caps font-label-caps text-outline">MOQ: {{ first_tier.min_quantity }} UNITS</p>
+                                            <p class="font-data-tabular text-data-tabular text-primary text-xl">¥{{ first_tier.price_cny }}</p>
+                                        {% endwith %}
+                                    {% else %}
+                                        <p class="text-label-caps font-label-caps text-outline">MOQ: N/A</p>
+                                        <p class="font-data-tabular text-data-tabular text-primary text-xl">Pricing Unavailable</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="space-y-xs">
+                                <div class="h-4 w-full bg-surface-container rounded skeleton-shimmer"></div>
+                                <div class="h-4 w-3/4 bg-surface-container rounded skeleton-shimmer"></div>
+                            </div>
+                        </div>
+                    </a>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-span-full py-xl text-center glass-card rounded-xl border border-outline-variant">
+                        <span class="material-symbols-outlined text-outline text-[48px] mb-md">inventory_2</span>
+                        <h3 class="font-title-md text-title-md text-on-surface mb-sm">No Products Found</h3>
+                        <p class="text-body-sm text-on-surface-variant max-w-md mx-auto">The product catalog is currently empty. The system attempted to fetch automatically, but requires valid API keys in configuration.</p>
+                    </div>
+                {% endif %}
+            </div>
+            <!-- Dashboard Analytics Preview (Bento Style) -->
+            <section class="mt-xl grid grid-cols-1 md:grid-cols-3 gap-lg">
+                <div class="md:col-span-2 glass-card rounded-xl p-lg border border-outline-variant border-l-4 border-l-primary">
+                    <div class="flex justify-between items-center mb-md">
+                        <h2 class="font-headline-lg text-headline-lg text-primary">Sourcing Volume</h2>
+                        <span class="material-symbols-outlined text-outline">trending_up</span>
+                    </div>
+                    <div class="h-64 flex items-end gap-sm px-md">
+                        <div class="flex-1 bg-primary-container/20 hover:bg-primary-container transition-all h-[40%] rounded-t-lg"></div>
+                        <div class="flex-1 bg-primary-container/20 hover:bg-primary-container transition-all h-[65%] rounded-t-lg"></div>
+                        <div class="flex-1 bg-primary-container/20 hover:bg-primary-container transition-all h-[55%] rounded-t-lg"></div>
+                        <div class="flex-1 bg-primary-container/20 hover:bg-primary-container transition-all h-[90%] rounded-t-lg"></div>
+                        <div class="flex-1 bg-primary-container/20 hover:bg-primary-container transition-all h-[75%] rounded-t-lg"></div>
+                        <div class="flex-1 bg-primary-container/20 hover:bg-primary-container transition-all h-[85%] rounded-t-lg"></div>
+                    </div>
+                </div>
+                <div class="bg-surface-container-highest dark:bg-inverse-surface rounded-xl p-lg border border-outline-variant flex flex-col justify-between">
+                    <div>
+                        <p class="font-label-caps text-label-caps text-outline mb-xs">PENDING LOGISTICS</p>
+                        <p class="font-display-lg text-display-lg text-secondary">14 Containers</p>
+                        <p class="text-body-sm text-on-surface-variant">Estimated arrival in 12 days to Berbera Port</p>
+                    </div>
+                    <a href="/logistics/" class="w-full mt-lg border border-secondary text-secondary font-bold py-sm rounded-lg hover:bg-secondary hover:text-white transition-all block text-center">Track Fleet</a>
+                </div>
+            </section>
+        </main>
+    </div>
+    <!-- Footer -->
+    <footer class="w-full py-xl px-lg flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant">
+        <div class="mb-md md:mb-0">
+            <span class="font-headline-lg text-headline-lg text-primary">SourceFlow</span>
+            <p class="font-body-sm text-body-sm text-on-surface-variant mt-sm">© 2024 SourceFlow B2B. All rights reserved.</p>
+        </div>
+        <nav class="flex flex-wrap justify-center gap-lg">
+            <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/logistics/">Logistics</a>
+            <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="/product/">Sourcing Guide</a>
+            <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+            <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+            <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Help Center</a>
+        </nav>
+    </footer>
+    <script>
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        themeToggle.addEventListener('click', () => {
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                themeToggle.innerHTML = '<span class="material-symbols-outlined text-primary">dark_mode</span>';
+            } else {
+                html.classList.add('dark');
+                themeToggle.innerHTML = '<span class="material-symbols-outlined text-primary-fixed-dim">light_mode</span>';
+            }
+        });
+
+        // Search Drag and Drop Animation
+        const dropzone = document.getElementById('search-dropzone');
+        const dropzoneHint = document.getElementById('dropzone-hint');
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropzone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropzone.classList.add('neon-drag-active');
+                dropzoneHint.classList.remove('hidden');
+                dropzoneHint.classList.add('flex');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropzone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropzone.classList.remove('neon-drag-active');
+                dropzoneHint.classList.add('hidden');
+                dropzoneHint.classList.remove('flex');
+            }, false);
+        });
+
+        // Skeleton loading simulation (stop after 3s)
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                document.querySelectorAll('.skeleton-shimmer').forEach(el => {
+                    el.classList.remove('skeleton-shimmer', 'bg-surface-container');
+                    el.classList.add('text-body-sm', 'text-on-surface-variant');
+                    if (el.classList.contains('h-4')) {
+                        el.style.height = 'auto';
+                        el.innerText = 'Verified Supplier • 98.4% On-time Rate';
+                    } else if (el.classList.contains('h-8')) {
+                        el.style.height = 'auto';
+                        el.innerText = 'Stock: 1.2k';
+                    }
+                });
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

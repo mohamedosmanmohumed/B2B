@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Product Detail &amp; Wholesale Sourcing | SourceFlow</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f2f3ff",
+                        "primary": "#006c49",
+                        "on-surface": "#131b2e",
+                        "on-error": "#ffffff",
+                        "primary-container": "#10b981",
+                        "surface-bright": "#faf8ff",
+                        "on-primary-fixed-variant": "#005236",
+                        "surface-container": "#eaedff",
+                        "surface": "#faf8ff",
+                        "secondary": "#006591",
+                        "primary-fixed": "#6ffbbe",
+                        "on-primary-fixed": "#002113",
+                        "surface-dim": "#d2d9f4",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#131b2e",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#e29100",
+                        "outline-variant": "#bbcabf",
+                        "tertiary": "#855300",
+                        "secondary-fixed-dim": "#89ceff",
+                        "inverse-surface": "#283044",
+                        "surface-container-highest": "#dae2fd",
+                        "on-secondary-container": "#004666",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eef0ff",
+                        "outline": "#6c7a71",
+                        "surface-container-high": "#e2e7ff",
+                        "on-primary-container": "#00422b",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "background": "#faf8ff",
+                        "secondary-container": "#39b8fd",
+                        "primary-fixed-dim": "#4edea3",
+                        "secondary-fixed": "#c9e6ff",
+                        "on-secondary-fixed": "#001e2f",
+                        "inverse-primary": "#4edea3",
+                        "surface-tint": "#006c49",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#3c4a42",
+                        "on-tertiary-container": "#523200",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface-variant": "#dae2fd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "1.5rem",
+                        "xl": "2.5rem",
+                        "base": "4px",
+                        "md": "1rem",
+                        "container-max": "1440px",
+                        "gutter": "1rem",
+                        "xs": "0.25rem",
+                        "sm": "0.5rem"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "data-tabular": ["Inter"],
+                        "title-md": ["Plus Jakarta Sans"],
+                        "label-caps": ["Inter"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "data-tabular": ["13px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "title-md": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .data-grid-input::-webkit-outer-spin-button,
+        .data-grid-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .animate-flash {
+            animation: flash 0.5s ease-out;
+        }
+        @keyframes flash {
+            0% { background-color: rgba(16, 185, 129, 0.4); }
+            100% { background-color: transparent; }
+        }
+        .scroll-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .skeleton-shimmer {
+            background: linear-gradient(90deg, #f2f3ff 25%, #eaedff 50%, #f2f3ff 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg text-body-lg">
+    <!-- Top Navigation Bar -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest border-b border-outline-variant px-lg py-sm flex items-center justify-between max-w-container-max mx-auto">
+        <div class="flex items-center gap-xl">
+            <span class="font-display-lg text-display-lg font-bold text-primary">SourceFlow</span>
+            <nav class="hidden md:flex items-center gap-md">
+                <a class="text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 px-sm py-xs font-medium" href="/">Manufacturers</a>
+                <a class="text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 px-sm py-xs font-medium" href="/logistics/">Logistics</a>
+                <a class="text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200 px-sm py-xs font-medium" href="/checkout/">Financing</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-md">
+            <div class="hidden lg:flex items-center bg-surface-container px-sm py-xs rounded-lg border border-outline-variant">
+                <span class="material-symbols-outlined text-outline">search</span>
+                <input class="bg-transparent border-none focus:ring-0 text-body-sm px-xs w-64" placeholder="Search factories or SKUs..." type="text"/>
+            </div>
+            <div class="flex items-center gap-sm">
+                <button class="p-xs hover:bg-surface-container-low rounded-full transition-colors"><span class="material-symbols-outlined">currency_exchange</span></button>
+                <button class="p-xs hover:bg-surface-container-low rounded-full transition-colors relative">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+                </button>
+                <button class="p-xs hover:bg-surface-container-low rounded-full transition-colors"><span class="material-symbols-outlined">account_circle</span></button>
+            </div>
+        </div>
+    </header>
+    <main class="pt-24 pb-xl px-lg max-w-container-max mx-auto flex flex-col lg:flex-row gap-lg">
+        <!-- Sidebar Navigation (Destktop Only) -->
+        <aside class="hidden lg:flex flex-col h-[calc(100vh-120px)] sticky top-24 w-64 bg-surface-container-low border-r border-outline-variant py-md px-sm rounded-xl">
+            <div class="px-sm mb-lg">
+                <h2 class="font-headline-lg text-headline-lg font-black text-primary">Global Sourcing</h2>
+                <p class="text-body-sm text-on-surface-variant">Verified Account</p>
+            </div>
+            <nav class="flex-1 space-y-xs">
+                <a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all" href="/">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-label-caps text-label-caps">DASHBOARD</span>
+                </a>
+                <a class="flex items-center gap-sm px-md py-sm bg-primary-container text-on-primary-container font-bold rounded-full transition-all" href="/product/">
+                    <span class="material-symbols-outlined">factory</span>
+                    <span class="font-label-caps text-label-caps">SOURCING</span>
+                </a>
+                <a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all" href="/logistics/">
+                    <span class="material-symbols-outlined">local_shipping</span>
+                    <span class="font-label-caps text-label-caps">SHIPMENTS</span>
+                </a>
+                <a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all" href="/checkout/">
+                    <span class="material-symbols-outlined">account_balance_wallet</span>
+                    <span class="font-label-caps text-label-caps">WALLETS</span>
+                </a>
+            </nav>
+            <button class="mt-xl bg-primary text-on-primary py-sm px-md rounded-full font-bold flex items-center justify-center gap-sm hover:opacity-90 transition-all scale-98 active:scale-95">
+                <span class="material-symbols-outlined">add</span>
+                <span>New Quote</span>
+            </button>
+        </aside>
+        <!-- Product Content Canvas -->
+        <section class="flex-1 flex flex-col gap-xl">
+            <!-- Breadcrumbs -->
+            <nav class="flex items-center gap-xs text-body-sm text-on-surface-variant">
+                <span>Sourcing</span>
+                <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+                <span>Industrial Textiles</span>
+                <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+                <span class="text-primary font-bold">Premium Cotton Twill Fabric</span>
+            </nav>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                <!-- Gallery Section -->
+                <div class="space-y-md">
+                    <div class="aspect-square bg-surface-container rounded-xl overflow-hidden border border-outline-variant group cursor-zoom-in">
+                        <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A high-resolution close-up macro shot of premium emerald green cotton twill fabric showing intricate weave patterns. The lighting is soft and professional, highlighting the texture and quality in a clean industrial studio setting. The color palette is dominated by the rich deep green of the fabric against a subtle neutral background, emphasizing a professional B2B product photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM6gBq1tNQHx1inhygAhzR71Ju2zdCc7UcKHBlZSYAKP7MLJ5t_4ebPGaoTtG-L3lT_jl8vkyN28NfdwJt5jT8J93-9vuxt6Mc8xqW3HVp4olBm9KL-jRIiILpeJhhMC_Uis6yvx1p4BR3hiP1JA1gJADk9LAY7AGDcSlr1s1ArIfeOHN-u_seGYwINWanxgch_nl0vWrHh5SAyP2o2HMpRuwEyP-Gc6XBagEtCsJPQ1CcO0bLf5YU8s5PeME2lR9ZvDLUsFRxf2M"/>
+                    </div>
+                    <div class="grid grid-cols-4 gap-sm">
+                        <div class="aspect-square bg-surface-container rounded-lg overflow-hidden border-2 border-primary">
+                            <img class="w-full h-full object-cover" data-alt="Close-up of premium fabric textures in a professional studio setting, focusing on the quality of raw materials for wholesale sourcing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZI3DLD_dXHERcI1qotL2HWcVMUmG1OOguLCy72I6cBNyM0MRTXNUiuzlCj3dn-4k0858UxodysM92oXTMCZ4GgtrHSgd39DyOWc2a4sXIdTa7HIUi5RXdZFlaT-NBsxX3N7IN0g9WXtoUUEfvox_z6-fETF0bBF4DmgcmmnolGD-_I8sye8s81UwaHwlJ5wdpHM258LxM914JeR4Wy9tSYj7tCTjQlsWLJnUsxKUSyzffjLvI2cRXHootYNqU0_Hj2rRdcaqVtKc"/>
+                        </div>
+                        <div class="aspect-square bg-surface-container rounded-lg overflow-hidden border border-outline-variant hover:border-primary cursor-pointer transition-colors">
+                            <img class="w-full h-full object-cover" data-alt="Stacked rolls of emerald green and navy blue textiles in a bright, modern factory warehouse environment, representing high-volume inventory." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl_H8iCHA1O9TIEbhVSPPiQyhwFOkWxSOucI7GF4jD85bpzHZ6-TM2oa-mG-pzYN8fa3JlPuFQLtxvamUbF35bb2rZAfFJDriaVqYLX_qymCVXUoP5c417r-iVcGeN6ZqjjZlxCKJmTltlv7e4Ekx4qdD3nErVdxa6a_dk6_sE2-XIoRXqlYrIrKRyTqKiPIbZ_ctTblpz50NzksTUJ-t6JOa2Aa1iUYZA8_tV1B60mCdeXnSMnI-zqlsVv_MU1sp-9BxfWQ_rqXs"/>
+                        </div>
+                        <div class="aspect-square bg-surface-container rounded-lg overflow-hidden border border-outline-variant hover:border-primary cursor-pointer transition-colors">
+                            <img class="w-full h-full object-cover" data-alt="An industrial sewing floor with rows of modern machines, focusing on efficiency and quality control in a large scale manufacturing facility." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlAKtlcASmSLQ14S7tl5i8V_WGArPdlEH1rXlJEiFzTqnbMpG52wysdIi-_LEcOCQV-Ye_Xbz5c-4ZeRVI778Y5J2dxYlGPHoQUcT1145iVlkH_cPxdoVcT6fN6TD8fg73Z-k2K9t7qUlXYPEyQD95ZkzR_tmUa1HYCfQivfjUD-8XbG4YciEiiXkXUvZVlis5xAjsQTiW3l3FHalX5VMN41pgpILm46oJLyx7cN3PGWDpjdagKBT9_UOPuBCVJuXvTKOYJFSulWs"/>
+                        </div>
+                        <div class="aspect-square bg-surface-container rounded-lg overflow-hidden border border-outline-variant hover:border-primary cursor-pointer transition-colors">
+                            <img class="w-full h-full object-cover" data-alt="Professional quality control team inspecting fabric under bright daylight balanced studio lights to ensure trade standard compliance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwHkuvsf3WKJ3ZtahJpZZN8_fK0ATqqoTdlOFAN5a5k_9X4ODoTUXTS5Y75Co9wakI4oJoDT7Lb_2j07bCgvayCiTZigjg3sB3H9_VYB9zEmrbVCC1IYGLKSvua3aLu7fxkvM1DD9LEBcZKVcIsLWRkkJn_mNtqbWq03u8Ky-0u0FhpGAPRPOTf5Wq8HQ9Smv8AwlrtzJkK0J_WJssKwQdVD26RauULpoU1XVi7yECgtXR1pJ1YU-DeoAW1GPScv6QMMM1RbyZLLA"/>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product Info & Stats -->
+                <div class="flex flex-col gap-md">
+                    <div class="flex items-center gap-sm">
+                        <span class="bg-primary-container text-on-primary-container px-sm py-xs rounded-full font-label-caps text-label-caps">VERIFIED MANUFACTURER</span>
+                        <span class="flex items-center gap-xs text-body-sm text-secondary"><span class="material-symbols-outlined text-[18px]">verified_user</span> Insurance Available</span>
+                    </div>
+                    <h1 class="font-headline-lg text-headline-lg font-bold">Premium Cotton Twill Fabric - 320 GSM</h1>
+                    <div class="flex items-center gap-lg py-sm">
+                        <div class="flex flex-col">
+                            <span class="text-body-sm text-on-surface-variant font-label-caps">UNIT PRICE</span>
+                            <div class="flex items-center gap-sm">
+                                <span class="text-headline-lg font-bold text-primary" id="unitPriceDisplay">$4.20</span>
+                                <span class="text-body-sm text-on-surface-variant">/ Yard</span>
+                            </div>
+                        </div>
+                        <div class="h-10 w-[1px] bg-outline-variant"></div>
+                        <div class="flex flex-col">
+                            <span class="text-body-sm text-on-surface-variant font-label-caps">MIN. ORDER</span>
+                            <span class="text-title-md">500 Yards</span>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container-low p-md rounded-xl border border-outline-variant space-y-sm">
+                        <h3 class="font-title-md text-title-md">Sourcing Details</h3>
+                        <div class="grid grid-cols-2 gap-sm">
+                            <div class="flex items-center gap-sm">
+                                <span class="material-symbols-outlined text-primary">public</span>
+                                <span class="text-body-sm">Origin: Ethiopia</span>
+                            </div>
+                            <div class="flex items-center gap-sm">
+                                <span class="material-symbols-outlined text-primary">speed</span>
+                                <span class="text-body-sm">Lead Time: 12-14 days</span>
+                            </div>
+                            <div class="flex items-center gap-sm">
+                                <span class="material-symbols-outlined text-primary">inventory_2</span>
+                                <span class="text-body-sm">Capacity: 50k Yards/Mo</span>
+                            </div>
+                            <div class="flex items-center gap-sm">
+                                <span class="material-symbols-outlined text-primary">stars</span>
+                                <span class="text-body-sm">Cert: ISO 9001:2015</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Currency Switcher -->
+                    <div class="flex items-center justify-between bg-surface-container-high p-sm rounded-lg">
+                        <span class="text-body-sm font-bold flex items-center gap-sm">
+                            <span class="material-symbols-outlined">payments</span> Real-time FX
+                        </span>
+                        <div class="flex items-center gap-sm">
+                            <div class="flex bg-surface-container-lowest rounded-md border border-outline-variant p-xs">
+                                <button class="px-sm py-xs bg-primary text-on-primary rounded font-bold text-body-sm" id="btnUSD">USD</button>
+                                <button class="px-sm py-xs hover:bg-surface-container-low rounded font-medium text-body-sm transition-all" id="btnSLSH">SLSH</button>
+                            </div>
+                            <div class="text-data-tabular font-data-tabular" id="fxRate">1 USD = 572.50 SLSH</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Wholesale Variation Grid -->
+            <div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden">
+                <div class="bg-surface-container-high px-lg py-md border-b border-outline-variant flex justify-between items-center">
+                    <h2 class="font-title-md text-title-md">Order Variation Grid</h2>
+                    <span class="text-body-sm text-on-surface-variant">Update quantities to see bulk pricing tiers</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-surface-container-low border-b border-outline-variant">
+                                <th class="px-lg py-sm font-label-caps text-label-caps text-on-surface-variant">COLOR / SPEC</th>
+                                <th class="px-md py-sm font-label-caps text-label-caps text-on-surface-variant">TIER 1 (500+)</th>
+                                <th class="px-md py-sm font-label-caps text-label-caps text-on-surface-variant">TIER 2 (2k+)</th>
+                                <th class="px-md py-sm font-label-caps text-label-caps text-on-surface-variant">QUANTITY (YDS)</th>
+                                <th class="px-lg py-sm font-label-caps text-label-caps text-on-surface-variant text-right">SUBTOTAL</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-outline-variant">
+                            <!-- Row 1 -->
+                            <tr class="variation-row group hover:bg-surface-bright transition-colors" data-tier1="4.20" data-tier2="3.85">
+                                <td class="px-lg py-md">
+                                    <div class="flex items-center gap-sm">
+                                        <div class="w-6 h-6 rounded-full bg-emerald-700 shadow-inner"></div>
+                                        <div>
+                                            <div class="font-bold text-body-sm">Forest Emerald</div>
+                                            <div class="text-xs text-on-surface-variant">ID: SF-TEX-001</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-md py-md text-data-tabular font-data-tabular">$4.20</td>
+                                <td class="px-md py-md text-data-tabular font-data-tabular text-secondary font-bold">$3.85</td>
+                                <td class="px-md py-md">
+                                    <input class="data-grid-input w-24 bg-surface-container px-sm py-xs border border-outline-variant rounded focus:ring-2 focus:ring-primary focus:border-transparent text-data-tabular font-data-tabular qty-input" min="0" step="100" type="number" value="0"/>
+                                </td>
+                                <td class="px-lg py-md text-right text-data-tabular font-data-tabular font-bold row-total">$0.00</td>
+                            </tr>
+                            <!-- Row 2 -->
+                            <tr class="variation-row group hover:bg-surface-bright transition-colors" data-tier1="4.20" data-tier2="3.85">
+                                <td class="px-lg py-md">
+                                    <div class="flex items-center gap-sm">
+                                        <div class="w-6 h-6 rounded-full bg-slate-800 shadow-inner"></div>
+                                        <div>
+                                            <div class="font-bold text-body-sm">Deep Navy</div>
+                                            <div class="text-xs text-on-surface-variant">ID: SF-TEX-002</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-md py-md text-data-tabular font-data-tabular">$4.20</td>
+                                <td class="px-md py-md text-data-tabular font-data-tabular text-secondary font-bold">$3.85</td>
+                                <td class="px-md py-md">
+                                    <input class="data-grid-input w-24 bg-surface-container px-sm py-xs border border-outline-variant rounded focus:ring-2 focus:ring-primary focus:border-transparent text-data-tabular font-data-tabular qty-input" min="0" step="100" type="number" value="0"/>
+                                </td>
+                                <td class="px-lg py-md text-right text-data-tabular font-data-tabular font-bold row-total">$0.00</td>
+                            </tr>
+                            <!-- Row 3 -->
+                            <tr class="variation-row group hover:bg-surface-bright transition-colors" data-tier1="4.35" data-tier2="3.95">
+                                <td class="px-lg py-md">
+                                    <div class="flex items-center gap-sm">
+                                        <div class="w-6 h-6 rounded-full bg-stone-300 shadow-inner"></div>
+                                        <div>
+                                            <div class="font-bold text-body-sm">Optic White</div>
+                                            <div class="text-xs text-on-surface-variant">ID: SF-TEX-003</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-md py-md text-data-tabular font-data-tabular">$4.35</td>
+                                <td class="px-md py-md text-data-tabular font-data-tabular text-secondary font-bold">$3.95</td>
+                                <td class="px-md py-md">
+                                    <input class="data-grid-input w-24 bg-surface-container px-sm py-xs border border-outline-variant rounded focus:ring-2 focus:ring-primary focus:border-transparent text-data-tabular font-data-tabular qty-input" min="0" step="100" type="number" value="0"/>
+                                </td>
+                                <td class="px-lg py-md text-right text-data-tabular font-data-tabular font-bold row-total">$0.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- Additional Details -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+                <div class="bg-surface-container-low p-md rounded-xl space-y-sm">
+                    <span class="material-symbols-outlined text-primary text-[32px]">verified</span>
+                    <h4 class="font-bold">Trade Assurance</h4>
+                    <p class="text-body-sm text-on-surface-variant">Full refund if products don't meet quality standards or delivery deadlines.</p>
+                </div>
+                <div class="bg-surface-container-low p-md rounded-xl space-y-sm">
+                    <span class="material-symbols-outlined text-primary text-[32px]">local_shipping</span>
+                    <h4 class="font-bold">Logistics Support</h4>
+                    <p class="text-body-sm text-on-surface-variant">End-to-end shipping with real-time tracking and customs clearance assistance.</p>
+                </div>
+                <div class="bg-surface-container-low p-md rounded-xl space-y-sm">
+                    <span class="material-symbols-outlined text-primary text-[32px]">support_agent</span>
+                    <h4 class="font-bold">24/7 Support</h4>
+                    <p class="text-body-sm text-on-surface-variant">Dedicated trade specialists available around the clock for any assistance.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        // Currency switching logic
+        const btnUSD = document.getElementById('btnUSD');
+        const btnSLSH = document.getElementById('btnSLSH');
+        const unitPriceDisplay = document.getElementById('unitPriceDisplay');
+        const fxRate = document.getElementById('fxRate');
+        
+        let isUSD = true;
+        
+        btnUSD.addEventListener('click', () => {
+            if (!isUSD) {
+                isUSD = true;
+                btnUSD.classList.add('bg-primary', 'text-on-primary');
+                btnUSD.classList.remove('hover:bg-surface-container-low');
+                btnSLSH.classList.remove('bg-primary', 'text-on-primary');
+                btnSLSH.classList.add('hover:bg-surface-container-low');
+                unitPriceDisplay.textContent = '$4.20';
+                fxRate.textContent = '1 USD = 572.50 SLSH';
+            }
+        });
+        
+        btnSLSH.addEventListener('click', () => {
+            if (isUSD) {
+                isUSD = false;
+                btnSLSH.classList.add('bg-primary', 'text-on-primary');
+                btnSLSH.classList.remove('hover:bg-surface-container-low');
+                btnUSD.classList.remove('bg-primary', 'text-on-primary');
+                btnUSD.classList.add('hover:bg-surface-container-low');
+                unitPriceDisplay.textContent = '2,404.50';
+                fxRate.textContent = '1 SLSH = 0.00175 USD';
+            }
+        });
+        
+        // Quantity input handling
+        const qtyInputs = document.querySelectorAll('.qty-input');
+        qtyInputs.forEach(input => {
+            input.addEventListener('change', function() {
+                const row = this.closest('.variation-row');
+                const qty = parseInt(this.value) || 0;
+                const tier1 = parseFloat(row.dataset.tier1);
+                const tier2 = parseFloat(row.dataset.tier2);
+                
+                let price = tier1;
+                if (qty >= 2000) {
+                    price = tier2;
+                }
+                
+                const total = (qty * price).toFixed(2);
+                row.querySelector('.row-total').textContent = '$' + total;
+                row.classList.add('animate-flash');
+                setTimeout(() => row.classList.remove('animate-flash'), 500);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Shipments & Wallet | SourceFlow</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f2f3ff",
+                        "primary": "#006c49",
+                        "on-surface": "#131b2e",
+                        "on-error": "#ffffff",
+                        "primary-container": "#10b981",
+                        "surface-bright": "#faf8ff",
+                        "on-primary-fixed-variant": "#005236",
+                        "surface-container": "#eaedff",
+                        "surface": "#faf8ff",
+                        "secondary": "#006591",
+                        "primary-fixed": "#6ffbbe",
+                        "on-primary-fixed": "#002113",
+                        "surface-dim": "#d2d9f4",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#131b2e",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#e29100",
+                        "outline-variant": "#bbcabf",
+                        "tertiary": "#855300",
+                        "secondary-fixed-dim": "#89ceff",
+                        "inverse-surface": "#283044",
+                        "surface-container-highest": "#dae2fd",
+                        "on-secondary-container": "#004666",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eef0ff",
+                        "outline": "#6c7a71",
+                        "surface-container-high": "#e2e7ff",
+                        "on-primary-container": "#00422b",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "background": "#faf8ff",
+                        "secondary-container": "#39b8fd",
+                        "primary-fixed-dim": "#4edea3",
+                        "secondary-fixed": "#c9e6ff",
+                        "on-secondary-fixed": "#001e2f",
+                        "inverse-primary": "#4edea3",
+                        "surface-tint": "#006c49",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface-variant": "#3c4a42",
+                        "on-tertiary-container": "#523200",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "surface-variant": "#dae2fd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "1.5rem",
+                        "xl": "2.5rem",
+                        "base": "4px",
+                        "md": "1rem",
+                        "container-max": "1440px",
+                        "gutter": "1rem",
+                        "xs": "0.25rem",
+                        "sm": "0.5rem"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "data-tabular": ["Inter"],
+                        "title-md": ["Plus Jakarta Sans"],
+                        "label-caps": ["Inter"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "data-tabular": ["13px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "title-md": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg">
+    <!-- TopNavBar -->
+    <header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-lg py-sm max-w-container-max mx-auto bg-surface-container-lowest border-b border-outline-variant">
+        <div class="flex items-center gap-xl">
+            <span class="font-display-lg text-display-lg font-bold text-primary">SourceFlow</span>
+            <nav class="hidden md:flex items-center gap-lg">
+                <a class="text-on-surface-variant font-medium hover:bg-surface-container-low transition-colors duration-200 px-sm py-xs rounded" href="/">Manufacturers</a>
+                <a class="text-primary font-bold border-b-2 border-primary px-sm py-xs" href="/logistics/">Logistics</a>
+                <a class="text-on-surface-variant font-medium hover:bg-surface-container-low transition-colors duration-200 px-sm py-xs rounded" href="/checkout/">Financing</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-md">
+            <div class="relative hidden sm:block">
+                <span class="absolute left-sm top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">search</span>
+                <input class="pl-xl pr-md py-xs bg-surface-container rounded-full border-none focus:ring-2 focus:ring-primary text-body-sm w-64" placeholder="Search shipments..." type="text"/>
+            </div>
+            <div class="flex items-center gap-sm">
+                <button class="p-sm rounded-full hover:bg-surface-container-low transition-colors duration-200 text-on-surface-variant scale-98 active:scale-95">
+                    <span class="material-symbols-outlined">currency_exchange</span>
+                </button>
+                <button class="p-sm rounded-full hover:bg-surface-container-low transition-colors duration-200 text-on-surface-variant scale-98 active:scale-95 relative">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+                </button>
+                <button class="p-sm rounded-full hover:bg-surface-container-low transition-colors duration-200 text-on-surface-variant scale-98 active:scale-95">
+                    <span class="material-symbols-outlined">account_circle</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <div class="flex h-screen pt-[72px]">
+        <!-- SideNavBar -->
+        <aside class="hidden lg:flex flex-col h-full py-md px-sm bg-surface-container-low border-r border-outline-variant w-64 shrink-0">
+            <div class="px-md mb-xl">
+                <h2 class="font-headline-lg text-headline-lg font-black text-primary">Global Sourcing</h2>
+                <p class="text-on-surface-variant text-body-sm">Verified Account</p>
+            </div>
+            <nav class="flex-1 space-y-xs">
+                <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-full transition-all" href="/">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-label-caps text-label-caps">DASHBOARD</span>
+                </a>
+                <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-full transition-all" href="/product/">
+                    <span class="material-symbols-outlined">factory</span>
+                    <span class="font-label-caps text-label-caps">SOURCING</span>
+                </a>
+                <a class="flex items-center gap-md px-md py-sm bg-primary-container text-on-primary-container font-bold rounded-full transition-all" href="/logistics/">
+                    <span class="material-symbols-outlined">local_shipping</span>
+                    <span class="font-label-caps text-label-caps">SHIPMENTS</span>
+                </a>
+                <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-full transition-all" href="/checkout/">
+                    <span class="material-symbols-outlined">account_balance_wallet</span>
+                    <span class="font-label-caps text-label-caps">WALLETS</span>
+                </a>
+                <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-full transition-all" href="#">
+                    <span class="material-symbols-outlined">support_agent</span>
+                    <span class="font-label-caps text-label-caps">SUPPORT</span>
+                </a>
+            </nav>
+            <button class="mt-xl mx-md py-md bg-primary text-on-primary rounded-xl font-bold shadow-lg hover:brightness-110 transition-all flex items-center justify-center gap-sm">
+                <span class="material-symbols-outlined">add</span>
+                New Quote
+            </button>
+            <div class="mt-auto space-y-xs pt-md">
+                <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-full transition-all" href="#">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span class="font-label-caps text-label-caps">SETTINGS</span>
+                </a>
+                <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-full transition-all" href="#">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span class="font-label-caps text-label-caps">LOGOUT</span>
+                </a>
+            </div>
+        </aside>
+        <!-- Main Content Canvas -->
+        <main class="flex-1 overflow-y-auto bg-surface p-lg md:p-xl scrollbar-hide">
+            <div class="max-w-7xl mx-auto space-y-xl">
+                <!-- Bento Header: Wallet & Quick Actions -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+                    <!-- Wallet Card -->
+                    <div class="lg:col-span-2 p-xl rounded-xl bg-gradient-to-br from-primary to-primary-container text-on-primary shadow-xl flex flex-col justify-between min-h-[240px] relative overflow-hidden">
+                        <div class="relative z-10 flex justify-between items-start">
+                            <div>
+                                <p class="font-label-caps opacity-80 mb-xs">TOTAL AVAILABLE BALANCE</p>
+                                <h1 class="text-display-lg font-bold font-data-tabular">$142,580.42</h1>
+                                <p class="text-body-sm opacity-90 mt-xs font-data-tabular">≈ 1,568,384,620.00 SLSH</p>
+                            </div>
+                            <div class="flex gap-sm">
+                                <button class="bg-white/20 hover:bg-white/30 p-sm rounded-lg transition-colors">
+                                    <span class="material-symbols-outlined">add_card</span>
+                                </button>
+                                <button class="bg-white/20 hover:bg-white/30 p-sm rounded-lg transition-colors">
+                                    <span class="material-symbols-outlined">swap_horiz</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="relative z-10 flex gap-xl mt-xl overflow-x-auto pb-sm scrollbar-hide">
+                            <div class="glass-panel rounded-lg p-md border border-white/20 min-w-[140px]">
+                                <p class="text-[10px] font-bold uppercase tracking-wider mb-xs">USD Account</p>
+                                <p class="text-title-md font-bold font-data-tabular">$89,200.00</p>
+                            </div>
+                            <div class="glass-panel rounded-lg p-md border border-white/20 min-w-[140px]">
+                                <p class="text-[10px] font-bold uppercase tracking-wider mb-xs">SLSH Account</p>
+                                <p class="text-title-md font-bold font-data-tabular">53,380.42</p>
+                            </div>
+                            <div class="glass-panel rounded-lg p-md border border-white/20 min-w-[140px]">
+                                <p class="text-[10px] font-bold uppercase tracking-wider mb-xs">Escrow</p>
+                                <p class="text-title-md font-bold font-data-tabular">$12,000.00</p>
+                            </div>
+                        </div>
+                        <!-- Decorative mesh -->
+                        <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+                    </div>
+                    <!-- Market Pulse / Quick Stats -->
+                    <div class="p-xl rounded-xl border border-outline-variant bg-surface-container-lowest flex flex-col justify-between">
+                        <h3 class="font-title-md text-on-surface">Live Exchange Rates</h3>
+                        <div class="space-y-md my-md">
+                            <div class="flex justify-between items-center py-sm border-b border-outline-variant">
+                                <div class="flex items-center gap-sm">
+                                    <div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-[12px] font-bold">USD</div>
+                                    <span class="text-body-sm font-medium">USD / SLSH</span>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-data-tabular font-bold">11,000.00</p>
+                                    <p class="text-[10px] text-primary">+0.42%</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center py-sm border-b border-outline-variant">
+                                <div class="flex items-center gap-sm">
+                                    <div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-[12px] font-bold">ZAD</div>
+                                    <span class="text-body-sm font-medium">ZAAD Pay</span>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-data-tabular font-bold">Instant</p>
+                                    <p class="text-[10px] text-outline">Active</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="w-full py-sm border border-secondary text-secondary rounded-lg font-bold hover:bg-secondary/5 transition-colors">
+                            Manage Payment Methods
+                        </button>
+                    </div>
+                </div>
+                <!-- Logistics Map Section -->
+                <div class="rounded-xl overflow-hidden border border-outline-variant shadow-sm bg-surface-container-lowest">
+                    <div class="p-lg flex justify-between items-center bg-surface-container-low border-b border-outline-variant">
+                        <div>
+                            <h3 class="font-headline-lg-mobile md:font-headline-lg text-on-surface">Active Logistics Route</h3>
+                            <p class="text-body-sm text-on-surface-variant">Real-time tracking for Order #SF-82910</p>
+                        </div>
+                        <div class="flex gap-sm">
+                            <span class="px-md py-xs bg-primary-container/20 text-on-primary-container rounded-full text-body-sm font-bold flex items-center gap-xs">
+                                <span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+                                In Transit
+                            </span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-4 min-h-[400px]">
+                        <!-- Map Canvas -->
+                        <div class="lg:col-span-3 relative bg-surface-container overflow-hidden min-h-[300px]">
+                            <img class="w-full h-full object-cover opacity-80 grayscale" data-alt="A highly detailed and sophisticated vector-style global logistics map with a dark, professional aesthetic. Glowing paths representing shipping routes connect major port cities across continents with pulsating data points. The map uses a palette of deep slate and navy blue, highlighted by luminous emerald green lines that track real-time container movements across oceans. The lighting is low-key, creating a high-tech control center atmosphere for global supply chain management." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyjGf90xpOsJ3b_RMoOk8P0iunjji_udGHUGnvhpH7cm8nlIYWkIOfOa6UWOa0JuZbjeFhlVbig1-gjwJltXGk-UX6z2OraxyTTQpQ9DxR9qmOk_Q9APXrevAJUEIABvX2PUaBorly8ZpOmkVQt5ZfwYQN-fDeRCbQlBCVQxSxcYQiyUkecbmYO-4iwigEsB0lplhIpKuIIj9Nqd-r8YRZV8JOM76G75Xw84c6ldKubSREhbT9PRVLF5TcLuw02l8d7pvKSKNFZQg"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 to-transparent"></div>
+                            <!-- Tracking Overlays -->
+                            <div class="absolute top-md left-md space-y-sm">
+                                <div class="bg-surface-container-lowest p-sm rounded-lg shadow-lg border border-outline-variant flex items-center gap-md">
+                                    <span class="material-symbols-outlined text-primary">hub</span>
+                                    <div>
+                                        <p class="text-[10px] font-bold text-outline">CURRENT LOCATION</p>
+                                        <p class="text-body-sm font-bold">Port of Berbera, Somaliland</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Route Milestones -->
+                        <div class="p-lg space-y-lg border-l border-outline-variant overflow-y-auto max-h-[400px]">
+                            <h4 class="font-label-caps text-outline">SHIPMENT JOURNEY</h4>
+                            <div class="space-y-xl relative">
+                                <div class="absolute left-2.5 top-0 bottom-0 w-[2px] bg-outline-variant"></div>
+                                <div class="relative pl-xl">
+                                    <div class="absolute left-0 top-1 w-5 h-5 bg-primary rounded-full border-4 border-white flex items-center justify-center"></div>
+                                    <p class="text-body-sm font-bold">Shenzhen Port, China</p>
+                                    <p class="text-[11px] text-on-surface-variant">Departure: Oct 12, 2024</p>
+                                    <p class="text-[11px] text-primary font-medium mt-xs">Completed</p>
+                                </div>
+                                <div class="relative pl-xl">
+                                    <div class="absolute left-0 top-1 w-5 h-5 bg-primary-container rounded-full border-4 border-white animate-pulse"></div>
+                                    <p class="text-body-sm font-bold">Port of Berbera</p>
+                                    <p class="text-[11px] text-on-surface-variant">Estimated Arrival: Nov 05, 2024</p>
+                                    <p class="text-[11px] text-secondary font-medium mt-xs">In Transit (Offloading)</p>
+                                </div>
+                                <div class="relative pl-xl">
+                                    <div class="absolute left-0 top-1 w-5 h-5 bg-surface-variant rounded-full border-4 border-white"></div>
+                                    <p class="text-body-sm font-bold">Customs Clearance</p>
+                                    <p class="text-[11px] text-outline">Expected: Nov 08, 2024</p>
+                                </div>
+                                <div class="relative pl-xl">
+                                    <div class="absolute left-0 top-1 w-5 h-5 bg-surface-variant rounded-full border-4 border-white"></div>
+                                    <p class="text-body-sm font-bold">Final Warehouse</p>
+                                    <p class="text-[11px] text-outline">Expected: Nov 12, 2024</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Transaction History -->
+                <div class="rounded-xl border border-outline-variant bg-surface-container-lowest overflow-hidden">
+                    <div class="p-lg border-b border-outline-variant flex justify-between items-center">
+                        <h3 class="font-headline-lg-mobile md:font-headline-lg text-on-surface">Recent Transactions</h3>
+                        <div class="flex gap-sm">
+                            <button class="px-md py-xs border border-outline-variant rounded-lg text-body-sm hover:bg-surface-container-low transition-colors">Filter</button>
+                            <button class="px-md py-xs border border-outline-variant rounded-lg text-body-sm hover:bg-surface-container-low transition-colors">Export CSV</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse">
+                            <thead>
+                                <tr class="bg-surface-container-low text-left">
+                                    <th class="p-md font-label-caps text-outline">TRANSACTION ID</th>
+                                    <th class="p-md font-label-caps text-outline">DATE</th>
+                                    <th class="p-md font-label-caps text-outline">RECIPIENT</th>
+                                    <th class="p-md font-label-caps text-outline">STATUS</th>
+                                    <th class="p-md font-label-caps text-outline text-right">AMOUNT</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-body-sm">
+                                <tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+                                    <td class="p-md font-data-tabular">TXN-49201</td>
+                                    <td class="p-md text-on-surface-variant">Oct 24, 2024</td>
+                                    <td class="p-md">
+                                        <div class="flex items-center gap-sm">
+                                            <div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-sm">factory</span></div>
+                                            <span class="font-medium">Hangzhou Industrial Ltd</span>
+                                        </div>
+                                    </td>
+                                    <td class="p-md">
+                                        <span class="px-sm py-1 bg-primary-container/20 text-on-primary-container text-[11px] font-bold rounded">SUCCESS</span>
+                                    </td>
+                                    <td class="p-md text-right font-data-tabular font-bold">$12,400.00</td>
+                                </tr>
+                                <tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+                                    <td class="p-md font-data-tabular">TXN-49198</td>
+                                    <td class="p-md text-on-surface-variant">Oct 22, 2024</td>
+                                    <td class="p-md">
+                                        <div class="flex items-center gap-sm">
+                                            <div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-sm">local_shipping</span></div>
+                                            <span class="font-medium">African Star Logistics</span>
+                                        </div>
+                                    </td>
+                                    <td class="p-md">
+                                        <span class="px-sm py-1 bg-tertiary-container/20 text-on-tertiary-container text-[11px] font-bold rounded">PENDING</span>
+                                    </td>
+                                    <td class="p-md text-right font-data-tabular font-bold">$2,150.00</td>
+                                </tr>
+                                <tr class="border-b border-outline-variant hover:bg-surface-container-low transition-colors">
+                                    <td class="p-md font-data-tabular">TXN-49195</td>
+                                    <td class="p-md text-on-surface-variant">Oct 20, 2024</td>
+                                    <td class="p-md">
+                                        <div class="flex items-center gap-sm">
+                                            <div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-sm">shield</span></div>
+                                            <span class="font-medium">Trade Guard Insurance</span>
+                                        </div>
+                                    </td>
+                                    <td class="p-md">
+                                        <span class="px-sm py-1 bg-primary-container/20 text-on-primary-container text-[11px] font-bold rounded">SUCCESS</span>
+                                    </td>
+                                    <td class="p-md text-right font-data-tabular font-bold">$450.00</td>
+                                </tr>
+                                <tr class="hover:bg-surface-container-low transition-colors">
+                                    <td class="p-md font-data-tabular">TXN-49192</td>
+                                    <td class="p-md text-on-surface-variant">Oct 18, 2024</td>
+                                    <td class="p-md">
+                                        <div class="flex items-center gap-sm">
+                                            <div class="w-8 h-8 rounded bg-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-sm">account_balance</span></div>
+                                            <span class="font-medium">Currency Swap USD/SLSH</span>
+                                        </div>
+                                    </td>
+                                    <td class="p-md">
+                                        <span class="px-sm py-1 bg-primary-container/20 text-on-primary-container text-[11px] font-bold rounded">SUCCESS</span>
+                                    </td>
+                                    <td class="p-md text-right font-data-tabular font-bold">$5,000.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <!-- Support Agent Floating Widget -->
+    <div class="fixed bottom-lg right-lg z-[60]">
+        <div class="w-16 h-16 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center cursor-pointer hover:scale-105 active:scale-95 transition-all" id="support-bubble">
+            <span class="material-symbols-outlined text-display-lg" style="font-size: 32px;">support_agent</span>
+        </div>
+        <!-- Expanded Widget (Hidden by default) -->
+        <div class="hidden absolute bottom-20 right-0 w-80 bg-surface-container-lowest rounded-xl shadow-2xl border border-outline-variant overflow-hidden animate-in slide-in-from-bottom-5 duration-300" id="support-expanded">
+            <div class="p-md bg-primary text-on-primary flex items-center gap-md">
+                <div class="w-10 h-10 rounded-full bg-white/20 overflow-hidden">
+                    <img class="w-full h-full object-cover" data-alt="A professional headshot of a friendly female support specialist wearing a sleek, modern headset. She has a warm, confident expression and is set against a clean, minimalist corporate office background with soft lighting. The image conveys trust, efficiency, and professional reliability in a high-stakes B2B trade environment, aligned with a corporate light-mode aesthetic using soft blues and greens." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJp4tngVvdXGINGeDHzESUHPAklUOQY_Px7OGeZJi4WDTaCGJtw9qgJGhn9CU3L0O0OMT9EoqZaJy7wwgqFSMIa2TN7_Bnhrv5cAQ07QW8JWFh2aZk-02JTAg5UPhQvxbSSPpGLF96ZUe9s96aKvxSrkuMh6k41pj0vrq8IDacHFCCzXm6FMX-ETeKJnjp2DJCyTxweJq4_sQDdDSKiEcFHRrvyyRA5T-t1IjY-GH1tKJ7dRI20ANdb5sIm41uGuH7MLgiZ_a2gx4"/>
+                </div>
+                <div>
+                    <p class="font-bold text-body-sm">Amina Hassan</p>
+                    <p class="text-[10px] opacity-80">Logistics Specialist • Online</p>
+                </div>
+            </div>
+            <div class="p-md h-64 overflow-y-auto bg-surface space-y-md">
+                <div class="bg-surface-container p-sm rounded-lg rounded-tl-none mr-xl text-body-sm">
+                    Hi! I'm tracking your Berbera shipment. Do you have any questions about the customs documents?
+                </div>
+            </div>
+            <div class="p-md border-t border-outline-variant bg-surface-container-lowest flex gap-sm">
+                <input class="flex-1 border-none bg-surface-container rounded-lg px-md py-sm text-body-sm focus:ring-1 focus:ring-primary" placeholder="Type a message..." type="text"/>
+                <button class="bg-primary text-on-primary p-sm rounded-lg">
+                    <span class="material-symbols-outlined">send</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Footer -->
+    <footer class="w-full py-xl px-lg flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto bg-surface-container-highest border-t border-outline-variant mt-auto">
+        <div class="mb-md md:mb-0">
+            <span class="font-headline-lg text-headline-lg text-primary font-black">SourceFlow</span>
+            <p class="text-on-surface-variant text-body-sm mt-xs">© 2024 SourceFlow B2B. All rights reserved.</p>
+        </div>
+        <nav class="flex flex-wrap justify-center gap-lg">
+            <a class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors" href="#">LOGISTICS</a>
+            <a class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors" href="#">SOURCING GUIDE</a>
+            <a class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors" href="#">TERMS OF SERVICE</a>
+            <a class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors" href="#">PRIVACY POLICY</a>
+            <a class="text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors" href="#">HELP CENTER</a>
+        </nav>
+    </footer>
+    <script>
+        // Micro-interactions for Support Widget
+        const bubble = document.getElementById('support-bubble');
+        const expanded = document.getElementById('support-expanded');
+        
+        bubble.addEventListener('click', () => {
+            expanded.classList.toggle('hidden');
+            if (!expanded.classList.contains('hidden')) {
+                bubble.innerHTML = '<span class="material-symbols-outlined" style="font-size: 32px;">close</span>';
+            } else {
+                bubble.innerHTML = '<span class="material-symbols-outlined" style="font-size: 32px;">support_agent</span>';
+            }
+        });
+
+        // Simple scroll reveal for cards
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-4');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('main > div > div').forEach(card => {
+            card.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-4');
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
